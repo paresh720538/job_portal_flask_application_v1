@@ -1,0 +1,32 @@
+<!-- app/templates/manage_jobseekers.html -->
+{% extends 'base.html' %}
+{% block content %}
+<div class="row mt-5">
+    <div class="col-md-12">
+        <h2 class="mb-4">Manage Jobseekers</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for jobseeker in jobseekers %}
+                <tr>
+                    <td>{{ jobseeker.id }}</td>
+                    <td>{{ jobseeker.username }}</td>
+                    <td>{{ jobseeker.email }}</td>
+                    <td>
+                        <a href="#" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="#" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

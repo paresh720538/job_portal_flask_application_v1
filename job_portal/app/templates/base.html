@@ -1,0 +1,97 @@
+<!-- app/templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal</title>
+    {{ bootstrap.load_css() }}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    <link rel="icon" href="{{ url_for('main.favicon') }}">
+</head>
+<body>
+    <header class="bg-primary text-white p-3 text-center">
+        <h1 class="display-4">Job Portal</h1>
+        <p class="lead">Find Your Dream Job Today!</p>
+    </header>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        {% if current_user.is_authenticated %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('main.home') }}"><i class="fas fa-home"></i> <span class="menu-text">Home</span></a>
+                            </li>
+                            {% if current_user.role.value == 'admin' %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url_for('admin.admin_dashboard') }}"><i class="fas fa-tachometer-alt"></i> <span class="menu-text">Dashboard</span></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url_for('admin.manage_jobs') }}"><i class="fas fa-briefcase"></i> <span class="menu-text">Manage Jobs</span></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url_for('admin.manage_employers') }}"><i class="fas fa-users"></i> <span class="menu-text">Manage Employers</span></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url_for('admin.manage_jobseekers') }}"><i class="fas fa-user-friends"></i> <span class="menu-text">Manage Jobseekers</span></a>
+                                </li>
+                            {% elif current_user.role.value == 'employer' %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url_for('employer.post_job') }}"><i class="fas fa-plus-circle"></i> <span class="menu-text">Post Job</span></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url_for('employer.view_applications') }}"><i class="fas fa-list-ul"></i> <span class="menu-text">View Applications</span></a>
+                                </li>
+                            {% elif current_user.role.value == 'jobseeker' %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url_for('jobseeker.browse_jobs') }}"><i class="fas fa-search"></i> <span class="menu-text">Browse Jobs</span></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url_for('jobseeker.profile') }}"><i class="fas fa-user-edit"></i> <span class="menu-text">Profile</span></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ url_for('jobseeker.applied_jobs') }}"><i class="fas fa-history"></i> <span class="menu-text">Applied Jobs</span></a>
+                                </li>
+                            {% endif %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> <span class="menu-text">Logout</span></a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('auth.login') }}"><i class="fas fa-sign-in-alt"></i> <span class="menu-text">Login</span></a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('auth.register') }}"><i class="fas fa-user-plus"></i> <span class="menu-text">Register</span></a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center p-3 mt-4">
+        &copy; 2025 Job Portal | Designed with <i class="fas fa-heart text-danger"></i>
+    </footer>
+
+    {{ bootstrap.load_js() }}
+    <script src="{{ url_for('static', filename='js/custom.js') }}"></script>
+</body>
+</html>
